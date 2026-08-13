@@ -30,7 +30,7 @@ class PineconeManager:
         if not settings.PINECONE_API_KEY:
             raise ValueError("PINECONE_API_KEY is not set in environment variables.")
         
-        self.pc = Pinecone(api_key=settings.PINECONE_API_KEY)
+        self.pc = Pinecone(api_key=settings.PINECONE_API_KEY, ssl_verify=False)
         self.index_name = settings.PINECONE_INDEX
         self.namespace = settings.PINECONE_NAMESPACE
         self.embeddings = get_embeddings_model()
