@@ -1,20 +1,33 @@
 # Legixo Gen AI Intern Take-Home — Legal Document Q&A HTTP API
 
 **Author:** Krishna Sharma  
-**Repository:** Legal Document Q&A Engine built with Python, LangGraph, Pinecone, and FastAPI.
+**Repository:** Legal Document Q&A Engine built with Python, LangGraph, Pinecone, and FastAPI.  
+**Video Walkthrough:** [Watch 5-10 Min Video Walkthrough](https://youtu.be/YOUR_VIDEO_LINK_HERE) *(Replace with your actual video link)*
 
 ---
 
-## Executive Summary
+## Overview
 
-This project implements a production-grade **HTTP API** for answering questions strictly grounded in legal document notes (`corpus/`).
+This repository contains my submission for the Legixo Gen AI Intern Take-Home assignment. The goal is to build an agentic Q&A HTTP API that answers user questions strictly based on a provided corpus of fake legal documents (`corpus/`).
 
-Key technical highlights:
-- **LangGraph State Graph (`StateGraph`)**: Modular agent workflow featuring document retrieval, relevance grading, conditional branching (grounded path vs. out-of-corpus refusal path), and recursion loop limits.
-- **Pinecone Vector Database**: Real cloud vector search with deterministic chunk IDs (`{filename}#chunk_{idx}`) for idempotent re-ingestion.
-- **Strict Grounding & Zero-Hallucination Policy**: Out-of-corpus questions (e.g. population of Riverside) are caught by context grading and routed to clean refusal without fabricated citations.
-- **Multi-Provider LLM Support**: Native compatibility with both **OpenAI** (`gpt-4o-mini` / `text-embedding-3-small`) and **Google Gemini** (`gemini-1.5-flash` / `text-embedding-004`).
-- **Automated Evaluation Benchmark**: Includes `eval/run_eval.py` to evaluate the 16 in-corpus + 3 out-of-corpus test cases from Legixo's gold test suite.
+The architecture uses:
+- **LangGraph (`StateGraph`)** to orchestrate the pipeline with explicit node states, context relevance grading, conditional branching, and safety loop guards.
+- **Pinecone Vector Database** for cloud vector storage, similarity search, and source document citation matching.
+- **FastAPI** to expose a clean `POST /ask` HTTP API endpoint (no CLI needed for Q&A).
+- **Gemini / OpenAI Support** so the system can run flexibly across providers.
+
+---
+
+## 5–10 Minute Video Outline & Demonstration
+
+In the submission video link above, I walk through the full project:
+1. **Setup & Environment**: Virtual env creation, `.env` file configuration, and Pinecone setup.
+2. **Ingestion Demo**: Running `python src/ingest.py --reset` to show chunking and Pinecone upserting.
+3. **Starting the API**: Running `uvicorn src.api.main:app` and inspecting Swagger UI at `/docs`.
+4. **API Live Calls (`POST /ask`)**:
+   - Calling `POST /ask` with in-corpus questions (e.g. notice period, non-compete duration) and checking returned answers + citations.
+   - Calling `POST /ask` with an out-of-corpus question (e.g. "What is the population of Riverside?") showing clean refusal with zero fabricated citations.
+5. **LangGraph Architecture**: Pointing at [`docs/langgraph.md`](docs/langgraph.md) and explaining the state graph layout, nodes, conditional edge, and loop limit guard.
 
 ---
 
@@ -22,50 +35,53 @@ Key technical highlights:
 
 ```
 legixo-genai-takehome/
-├── README.md                   # Complete candidate guide & setup instructions
-├── .env.example                # Template for environment variables (keys excluded)
+├── README.md                   # Setup guide, video link, and API documentation
+├── .env.example                # Template for environment variables (no keys committed)
 ├── .gitignore                  # Git ignore rules
 ├── requirements.txt            # Python dependencies
-├── sample_test_cases.json      # Gold benchmark test suite (19 cases)
-├── sample_test_cases.md        # Human-readable test suite reference
-├── corpus/                     # Sample legal notes (01_... to 06_...)
+├── sample_test_cases.json      # Gold benchmark test suite (19 test cases)
+├── sample_test_cases.md        # Human-readable benchmark reference
+├── corpus/                     # Legal document notes (01_... to 06_...)
 ├── docs/
-│   └── langgraph.md            # Detailed LangGraph state graph architecture & diagram
+│   └── langgraph.md            # LangGraph state graph architecture & mermaid diagram
 ├── src/
-│   ├── config.py               # Configuration & env variable loader
-│   ├── vectorstore.py          # Pinecone index manager & similarity retriever
-│   ├── ingest.py               # Document chunker & vector upsert script
+│   ├── config.py               # Settings loader & env variable manager
+│   ├── vectorstore.py          # Pinecone index manager & vector search
+│   ├── ingest.py               # Document loading, chunking & Pinecone upsert
 │   ├── graph/
-│   │   ├── state.py            # TypedDict state schema
+│   │   ├── state.py            # QAState TypedDict schema
 │   │   ├── nodes.py            # Graph node functions (retrieve, grade, answer, not_found)
-│   │   └── workflow.py         # StateGraph assembly & conditional router
+│   │   └── workflow.py         # StateGraph assembly & conditional router edge
 │   └── api/
-│       ├── models.py           # Pydantic schemas (AskRequest, AskResponse, Citation)
+│       ├── models.py           # Pydantic API request & response models
 │       └── main.py             # FastAPI server application
 └── eval/
-    └── run_eval.py             # Benchmark evaluator against sample_test_cases.json
+    └── run_eval.py             # Evaluation runner script against sample_test_cases.json
 ```
 
 ---
 
-## Quickstart Guide
+## Setup & Installation Guide
 
-### 1. Prerequisites & Virtual Environment Setup
+### 1. Prerequisites
+- **Python**: Version 3.10 or higher.
+- **Pinecone Account**: Free tier Pinecone API key.
+- **LLM API Key**: OpenAI key (`OPENAI_API_KEY`) or Google Gemini key (`GEMINI_API_KEY`).
 
-Ensure Python 3.10 or newer is installed on your system.
+### 2. Clone & Setup Virtual Environment
 
 ```bash
-# Clone the repository
+# Clone repository
 git clone https://github.com/krishnashrma123qwe-debug/legixo-genai-takehome.git
 cd legixo-genai-takehome
 
-# Create a virtual environment
+# Create virtual environment
 python -m venv venv
 
 # Activate virtual environment
-# On Windows (PowerShell):
+# Windows (PowerShell):
 .\venv\Scripts\Activate.ps1
-# On macOS / Linux:
+# macOS / Linux:
 source venv/bin/activate
 
 # Install dependencies
@@ -74,23 +90,24 @@ pip install -r requirements.txt
 
 ---
 
-### 2. Environment Configuration
+## Environment Configuration (`.env`)
 
-Copy `.env.example` to `.env` and fill in your Pinecone and LLM API keys:
+Copy `.env.example` to `.env`:
 
 ```bash
 cp .env.example .env
 ```
 
-Edit `.env`:
+Edit `.env` with your API keys:
+
 ```env
-PINECONE_API_KEY=your_pinecone_api_key
+PINECONE_API_KEY=your_pinecone_api_key_here
 PINECONE_INDEX=legixo-corpus-index
 PINECONE_NAMESPACE=legal-corpus
 
-# Provider choice: "openai" or "gemini"
-LLM_PROVIDER=openai
-OPENAI_API_KEY=sk-proj-your-key-here
+# Provider choice: "gemini" or "openai"
+LLM_PROVIDER=gemini
+GEMINI_API_KEY=your_gemini_api_key_here
 
 # Maximum execution loops guard
 MAX_GRAPH_LOOPS=2
@@ -99,40 +116,40 @@ TOP_K_RETRIEVAL=4
 
 ---
 
-### 3. Pinecone Indexing & Document Ingestion
+## Pinecone Checklist & Document Ingestion
 
-To chunk the legal notes in `corpus/` and index them in Pinecone:
+To chunk the legal documents in `corpus/` and index them in Pinecone:
 
 ```bash
-# Run ingestion script (creates index if missing & upserts vectors)
+# Run ingestion (creates index if missing & upserts vectors)
 python src/ingest.py
 
-# To clear namespace and re-ingest from scratch (Idempotent):
+# To reset namespace and re-ingest cleanly:
 python src/ingest.py --reset
 ```
 
-> **Pinecone Checklist**:
-> - **Idempotency**: Each chunk is assigned a deterministic ID: `{filename}#chunk_{idx}`. Running ingestion multiple times updates existing vector records without creating duplicate entries.
-> - **Namespace Reset**: Passing `--reset` invokes `index.delete(delete_all=True, namespace=namespace)` prior to upsert.
+### Pinecone Details:
+- **Idempotency**: Chunks use deterministic IDs: `{filename}#chunk_{idx}`. Re-running ingestion updates existing records without duplicate vector creation.
+- **Namespace Reset**: Passing `--reset` clears the configured namespace in Pinecone before upserting.
 
 ---
 
-### 4. Running the HTTP API Server
+## Running the HTTP API Server
 
-Start the FastAPI server:
+Start the API server with `uvicorn`:
 
 ```bash
 python -m uvicorn src.api.main:app --reload --port 8000
 ```
 
-The API server will run at `http://127.0.0.1:8000`.  
-Interactive OpenAPI / Swagger documentation is available at: `http://127.0.0.1:8000/docs`.
+The API will be active at `http://127.0.0.1:8000`.  
+Open `http://127.0.0.1:8000/docs` in your browser for the interactive Swagger API documentation.
 
 ---
 
-## API Usage Examples
+## API Testing Examples (`curl` / Postman)
 
-### `POST /ask`
+### 1. In-Corpus Question (Sample Answer with Citations)
 
 #### Request:
 ```bash
@@ -145,7 +162,7 @@ curl -X POST "http://127.0.0.1:8000/ask" \
 ```json
 {
   "question": "What notice period applies when Bluecrest or Priya Nambiar ends the employment agreement?",
-  "answer": "The employment agreement requires 60 days written notice when either Bluecrest or Priya Nambiar ends the agreement. During the notice period, the employee must return laptops, access badges, and source code access.",
+  "answer": "Either party may terminate the employment agreement by providing 60 days written notice to the other party.",
   "citations": [
     {
       "source_file": "02_employment_agreement_excerpt.md",
@@ -162,7 +179,7 @@ curl -X POST "http://127.0.0.1:8000/ask" \
 
 ---
 
-### Out-of-Corpus Query Handling
+### 2. Unanswerable / Out-of-Corpus Question (Clean Refusal)
 
 #### Request:
 ```bash
@@ -187,34 +204,52 @@ curl -X POST "http://127.0.0.1:8000/ask" \
 
 ---
 
-## Automated Benchmark Evaluation
+## LangGraph Layout & State Flow
 
-To execute the gold evaluation suite against all 19 test cases in `sample_test_cases.json`:
+The core workflow is built using LangGraph's `StateGraph` in `src/graph/workflow.py`.
+
+```
+                  [ START ]
+                      │
+                      ▼
+               1. retrieve_node  ─────► (Queries Pinecone for Top-K Chunks)
+                      │
+                      ▼
+            2. grade_context_node ─────► (LLM + Cosine Score Thresholding)
+                      │
+           ┌──────────┴──────────┐
+           │ Conditional Edge    │
+           │ route_after_grading │
+           └──────────┬──────────┘
+                      │
+       ┌──────────────┴──────────────┐
+       │                             │
+       ▼                             ▼
+(is_relevant == True)        (is_relevant == False OR loop_count > MAX)
+3. generate_answer_node      4. not_found_node
+       │                             │
+       └──────────────┬──────────────┘
+                      │
+                      ▼
+                   [ END ]
+```
+
+### Nodes Breakdown:
+1. `retrieve`: Embeds question and queries Pinecone vector store.
+2. `grade_context`: Evaluates if retrieved chunks contain relevant facts.
+3. `generate_answer`: Writes answer grounded *only* in context, returning precise file citations.
+4. `not_found`: Triggered when question cannot be answered from corpus or when `MAX_GRAPH_LOOPS` is exceeded.
+
+For full architectural details, see [`docs/langgraph.md`](docs/langgraph.md).
+
+---
+
+## Running Automated Evaluation Benchmark
+
+To run all 19 gold test cases from `sample_test_cases.json`:
 
 ```bash
 python eval/run_eval.py
 ```
 
-This runs the benchmark and saves results to `eval/eval_results.json`.
-
----
-
-## Video Submission Outline (5–10 Minutes)
-
-1. **Introduction & Stack Overview (1 min)**:
-   - Introduce yourself (Krishna Sharma) and project architecture (LangGraph + Pinecone + FastAPI).
-2. **Environment & Setup (1 min)**:
-   - Show `.env.example`, Pinecone index dashboard, and virtual environment setup.
-3. **Ingestion Demo (1.5 min)**:
-   - Run `python src/ingest.py --reset` in terminal and highlight Pinecone vector upsert log output.
-4. **API Live Call & In-Corpus Questions (2 min)**:
-   - Launch FastAPI (`uvicorn src.api.main:app`).
-   - Execute `curl` / Postman requests for in-corpus legal questions (e.g. notice period, non-compete duration, civil suit CV-2024-8812).
-   - Point out returned answer, accurate source file citations, and graph trace steps.
-5. **Out-of-Corpus Refusal Demo (1.5 min)**:
-   - Submit out-of-corpus query (e.g. "What is the population of Riverside?").
-   - Demonstrate clean refusal output with 0 fabricated citations.
-6. **LangGraph Diagram Walkthrough (2 min)**:
-   - Open `docs/langgraph.md`, explain `StateGraph`, node functions (`retrieve`, `grade_context`, `generate_answer`, `not_found`), conditional router edge, and loop guard.
-#   l e g i x o - g e n a i - i n t e r n - t a k e h o m e  
- 
+This runs the benchmark, displays a formatted pass/fail summary table, and writes detailed JSON results to `eval/eval_results.json`.
