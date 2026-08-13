@@ -2,7 +2,7 @@
 
 **Author:** Krishna Sharma  
 **Repository:** Legal Document Q&A Engine built with Python, LangGraph, Pinecone, and FastAPI.  
-**Video Walkthrough:** https://www.loom.com/share/3082a2e37c4a4d7da10bc32765a49575
+**Video Walkthrough:** [Watch Loom Video Demo](https://www.loom.com/share/3082a2e37c4a4d7da10bc32765a49575)
 
 ---
 
