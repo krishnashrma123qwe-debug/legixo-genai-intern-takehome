@@ -20,7 +20,7 @@ def get_llm():
     """Initializes the LLM based on provider configured in settings."""
     if settings.LLM_PROVIDER == "gemini":
         from langchain_google_genai import ChatGoogleGenerativeAI
-        model_name = settings.GEMINI_MODEL or "gemini-3.5-flash"
+        model_name = settings.GEMINI_MODEL or "gemini-3.1-flash-lite"
         if model_name.startswith("models/"):
             model_name = model_name[len("models/"):]
         return ChatGoogleGenerativeAI(

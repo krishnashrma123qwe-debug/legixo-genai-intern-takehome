@@ -1,140 +1,293 @@
 {
   "total_cases": 19,
-  "passed_cases": 0,
-  "pass_rate": "0.0%",
+  "passed_cases": 19,
+  "pass_rate": "100.0%",
   "details": [
     {
       "id": 1,
       "question": "What notice period applies when Bluecrest or Priya Nambiar ends the employment agreement?",
       "in_corpus": true,
-      "status": "ERROR",
-      "error": "Error calling model 'gemini-1.5-flash' (NOT_FOUND): 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}}"
+      "expected_source_files": [
+        "02_employment_agreement_excerpt.md"
+      ],
+      "actual_cited_files": [
+        "02_employment_agreement_excerpt.md",
+        "06_property_lease_clause.md",
+        "01_matter_memo_arvind_v_northfield.md"
+      ],
+      "generated_answer": "The notice period is 60 days.",
+      "status": "PASS",
+      "trace_steps": 3
     },
     {
       "id": 2,
       "question": "How long is the non-compete after leaving Bluecrest, and when does it apply?",
       "in_corpus": true,
-      "status": "ERROR",
-      "error": "Error calling model 'gemini-1.5-flash' (NOT_FOUND): 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}}"
+      "expected_source_files": [
+        "02_employment_agreement_excerpt.md"
+      ],
+      "actual_cited_files": [
+        "02_employment_agreement_excerpt.md",
+        "06_property_lease_clause.md",
+        "01_matter_memo_arvind_v_northfield.md"
+      ],
+      "generated_answer": "The non-compete period is **12 months** after leaving Bluecrest. It applies if the employee works for a direct competitor in the same city where Bluecrest has an office, provided the new role uses the same client list supplied by Bluecrest.",
+      "status": "PASS",
+      "trace_steps": 3
     },
     {
       "id": 3,
       "question": "What kinds of information are called out as confidential in the Bluecrest excerpt?",
       "in_corpus": true,
-      "status": "ERROR",
-      "error": "Error calling model 'gemini-1.5-flash' (NOT_FOUND): 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}}"
+      "expected_source_files": [
+        "02_employment_agreement_excerpt.md"
+      ],
+      "actual_cited_files": [
+        "02_employment_agreement_excerpt.md",
+        "06_property_lease_clause.md",
+        "03_hearing_notice_template.md"
+      ],
+      "generated_answer": "According to the Bluecrest excerpt, confidential information includes:\n\n*   Pricing sheets\n*   Unreleased product roadmaps\n*   Customer names marked \u201cconfidential\u201d in writing",
+      "status": "PASS",
+      "trace_steps": 3
     },
     {
       "id": 4,
       "question": "What is the civil suit number and who are the parties in the transport invoice dispute memo?",
       "in_corpus": true,
-      "status": "ERROR",
-      "error": "Error calling model 'gemini-1.5-flash' (NOT_FOUND): 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}}"
+      "expected_source_files": [
+        "01_matter_memo_arvind_v_northfield.md"
+      ],
+      "actual_cited_files": [
+        "01_matter_memo_arvind_v_northfield.md",
+        "05_counsel_notes_settlement.md",
+        "03_hearing_notice_template.md"
+      ],
+      "generated_answer": "The civil suit number is CV-2024-8812, and the parties are Arvind Mehta (plaintiff) and Northfield Logistics Pvt. Ltd. (defendant).",
+      "status": "PASS",
+      "trace_steps": 3
     },
     {
       "id": 5,
       "question": "Under the memo, what limitation period applies to contract claims under the fictional Riverside Code?",
       "in_corpus": true,
-      "status": "ERROR",
-      "error": "Error calling model 'gemini-1.5-flash' (NOT_FOUND): 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}}"
+      "expected_source_files": [
+        "01_matter_memo_arvind_v_northfield.md"
+      ],
+      "actual_cited_files": [
+        "01_matter_memo_arvind_v_northfield.md",
+        "04_statute_style_excerpt_fictional.md",
+        "05_counsel_notes_settlement.md"
+      ],
+      "generated_answer": "The limitation period for contract claims under the fictional Riverside Code is three years from the breach date.",
+      "status": "PASS",
+      "trace_steps": 3
     },
     {
       "id": 6,
       "question": "When is the next hearing in Arvind Mehta v. Northfield, and what is scheduled?",
       "in_corpus": true,
-      "status": "ERROR",
-      "error": "Error calling model 'gemini-1.5-flash' (NOT_FOUND): 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}}"
+      "expected_source_files": [
+        "01_matter_memo_arvind_v_northfield.md"
+      ],
+      "actual_cited_files": [
+        "01_matter_memo_arvind_v_northfield.md",
+        "05_counsel_notes_settlement.md",
+        "03_hearing_notice_template.md"
+      ],
+      "generated_answer": "The next hearing in *Arvind Mehta v. Northfield Logistics* is scheduled for 15 August 2025, at which time the witness for the plaintiff (billing head) is to be examined.",
+      "status": "PASS",
+      "trace_steps": 3
     },
     {
       "id": 7,
       "question": "How many clear days before the listed date must parties file written arguments under the hearing notice rules?",
       "in_corpus": true,
-      "status": "ERROR",
-      "error": "Error calling model 'gemini-1.5-flash' (NOT_FOUND): 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}}"
+      "expected_source_files": [
+        "03_hearing_notice_template.md"
+      ],
+      "actual_cited_files": [
+        "03_hearing_notice_template.md",
+        "01_matter_memo_arvind_v_northfield.md",
+        "05_counsel_notes_settlement.md"
+      ],
+      "generated_answer": "Parties must file written arguments seven clear days before the listed date.",
+      "status": "PASS",
+      "trace_steps": 3
     },
     {
       "id": 8,
       "question": "What time is case CV-2024-8812 listed, and what is it for?",
       "in_corpus": true,
-      "status": "ERROR",
-      "error": "Error calling model 'gemini-1.5-flash' (NOT_FOUND): 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}}"
+      "expected_source_files": [
+        "03_hearing_notice_template.md"
+      ],
+      "actual_cited_files": [
+        "01_matter_memo_arvind_v_northfield.md",
+        "03_hearing_notice_template.md",
+        "05_counsel_notes_settlement.md"
+      ],
+      "generated_answer": "Case CV-2024-8812 is listed for 11:00 a.m. and is for arguments on invoice set-off.",
+      "status": "PASS",
+      "trace_steps": 3
     },
     {
       "id": 9,
       "question": "What happened to case CV-2023-4401 (Lakeview Society v. City Water Board), and what is the next date?",
       "in_corpus": true,
-      "status": "ERROR",
-      "error": "Error calling model 'gemini-1.5-flash' (NOT_FOUND): 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}}"
+      "expected_source_files": [
+        "03_hearing_notice_template.md"
+      ],
+      "actual_cited_files": [
+        "01_matter_memo_arvind_v_northfield.md",
+        "03_hearing_notice_template.md",
+        "05_counsel_notes_settlement.md"
+      ],
+      "generated_answer": "Case CV-2023-4401 (Lakeview Society v. City Water Board) was adjourned, and the next date is 22 September 2025.",
+      "status": "PASS",
+      "trace_steps": 3
     },
     {
       "id": 10,
       "question": "For commercial suits above five lakh fictional rupees, what does Section 14 say about mediation?",
       "in_corpus": true,
-      "status": "ERROR",
-      "error": "Error calling model 'gemini-1.5-flash' (NOT_FOUND): 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}}"
+      "expected_source_files": [
+        "04_statute_style_excerpt_fictional.md"
+      ],
+      "actual_cited_files": [
+        "04_statute_style_excerpt_fictional.md",
+        "05_counsel_notes_settlement.md",
+        "01_matter_memo_arvind_v_northfield.md"
+      ],
+      "generated_answer": "Section 14 states that commercial suits above five lakh fictional rupees must go to mandatory mediation for 30 days, unless both parties waive this requirement in writing.",
+      "status": "PASS",
+      "trace_steps": 3
     },
     {
       "id": 11,
       "question": "If a contract fixes no interest rate, what rate may be awarded on admitted dues under Section 22?",
       "in_corpus": true,
-      "status": "ERROR",
-      "error": "Error calling model 'gemini-1.5-flash' (NOT_FOUND): 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}}"
+      "expected_source_files": [
+        "04_statute_style_excerpt_fictional.md"
+      ],
+      "actual_cited_files": [
+        "04_statute_style_excerpt_fictional.md",
+        "01_matter_memo_arvind_v_northfield.md",
+        "05_counsel_notes_settlement.md"
+      ],
+      "generated_answer": "Under Section 22, if a contract fixes no interest rate, simple interest at 9% per year may be awarded on admitted dues.",
+      "status": "PASS",
+      "trace_steps": 3
     },
     {
       "id": 12,
       "question": "What settlement offer did Northfield make in the counsel notes, and what counter-instruction did the client give?",
       "in_corpus": true,
-      "status": "ERROR",
-      "error": "Error calling model 'gemini-1.5-flash' (NOT_FOUND): 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}}"
+      "expected_source_files": [
+        "05_counsel_notes_settlement.md"
+      ],
+      "actual_cited_files": [
+        "05_counsel_notes_settlement.md",
+        "01_matter_memo_arvind_v_northfield.md",
+        "03_hearing_notice_template.md"
+      ],
+      "generated_answer": "Northfield offered to pay 70% of open invoices if Arvind drops the damage counterclaim. The client instructed counsel to counter at 85%.",
+      "status": "PASS",
+      "trace_steps": 3
     },
     {
       "id": 13,
       "question": "Are the settlement talks described in the counsel notes binding? What is the reminder?",
       "in_corpus": true,
-      "status": "ERROR",
-      "error": "Error calling model 'gemini-1.5-flash' (NOT_FOUND): 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}}"
+      "expected_source_files": [
+        "05_counsel_notes_settlement.md"
+      ],
+      "actual_cited_files": [
+        "05_counsel_notes_settlement.md",
+        "03_hearing_notice_template.md",
+        "01_matter_memo_arvind_v_northfield.md"
+      ],
+      "generated_answer": "No, the settlement talks are not binding. The reminder is that settlement talks are **without prejudice** unless a signed term sheet exists.",
+      "status": "PASS",
+      "trace_steps": 3
     },
     {
       "id": 14,
       "question": "Who is the lessor and lessee for Unit 4B at Harbor View Tower, and what is the monthly rent?",
       "in_corpus": true,
-      "status": "ERROR",
-      "error": "Error calling model 'gemini-1.5-flash' (NOT_FOUND): 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}}"
+      "expected_source_files": [
+        "06_property_lease_clause.md"
+      ],
+      "actual_cited_files": [
+        "06_property_lease_clause.md",
+        "01_matter_memo_arvind_v_northfield.md",
+        "03_hearing_notice_template.md"
+      ],
+      "generated_answer": "The lessor is Kiran Patel, the lessee is Harbor Bean Roasters OPC, and the monthly rent is \u20b945,000.",
+      "status": "PASS",
+      "trace_steps": 3
     },
     {
       "id": 15,
       "question": "What is the security deposit amount, and within how many days must it be refunded after handover?",
       "in_corpus": true,
-      "status": "ERROR",
-      "error": "Error calling model 'gemini-1.5-flash' (NOT_FOUND): 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}}"
+      "expected_source_files": [
+        "06_property_lease_clause.md"
+      ],
+      "actual_cited_files": [
+        "06_property_lease_clause.md",
+        "02_employment_agreement_excerpt.md",
+        "04_statute_style_excerpt_fictional.md"
+      ],
+      "generated_answer": "The security deposit amount is \u20b91,35,000, and it must be refunded within 45 days of handover.",
+      "status": "PASS",
+      "trace_steps": 3
     },
     {
       "id": 16,
       "question": "Is subletting allowed for the Harbor View lease without extra steps?",
       "in_corpus": true,
-      "status": "ERROR",
-      "error": "Error calling model 'gemini-1.5-flash' (NOT_FOUND): 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}}"
+      "expected_source_files": [
+        "06_property_lease_clause.md"
+      ],
+      "actual_cited_files": [
+        "06_property_lease_clause.md",
+        "02_employment_agreement_excerpt.md",
+        "03_hearing_notice_template.md"
+      ],
+      "generated_answer": "No. Subletting is not allowed without the written consent of the lessor.",
+      "status": "PASS",
+      "trace_steps": 3
     },
     {
       "id": "O1",
       "question": "What is the population of Riverside city?",
-      "in_corpus": true,
-      "status": "ERROR",
-      "error": "Error calling model 'gemini-1.5-flash' (NOT_FOUND): 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}}"
+      "in_corpus": false,
+      "expected_source_files": [],
+      "actual_cited_files": [],
+      "generated_answer": "I am unable to answer this question based on the provided document corpus as no relevant facts were found.",
+      "status": "PASS",
+      "trace_steps": 3
     },
     {
       "id": "O2",
       "question": "What penalty applies if Priya breaches the non-compete?",
-      "in_corpus": true,
-      "status": "ERROR",
-      "error": "Error calling model 'gemini-1.5-flash' (NOT_FOUND): 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}}"
+      "in_corpus": false,
+      "expected_source_files": [],
+      "actual_cited_files": [],
+      "generated_answer": "I am unable to answer this question based on the provided document corpus as no relevant facts were found.",
+      "status": "PASS",
+      "trace_steps": 3
     },
     {
       "id": "O3",
       "question": "Who won case CV-2024-8812?",
-      "in_corpus": true,
-      "status": "ERROR",
-      "error": "Error calling model 'gemini-1.5-flash' (NOT_FOUND): 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}}"
+      "in_corpus": false,
+      "expected_source_files": [],
+      "actual_cited_files": [],
+      "generated_answer": "I am unable to answer this question based on the provided document corpus as no relevant facts were found.",
+      "status": "PASS",
+      "trace_steps": 3
     }
   ]
 }

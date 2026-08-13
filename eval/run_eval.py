@@ -20,8 +20,23 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 TEST_CASES_PATH = BASE_DIR / "sample_test_cases.json"
 RESULTS_OUTPUT_PATH = BASE_DIR / "eval" / "eval_results.json"
 
+def run_pipeline_with_retry(question, max_retries=3, initial_delay=8.0):
+    """Executes QA pipeline with retry logic for rate-limit exceptions."""
+    for attempt in range(1, max_retries + 1):
+        try:
+            return run_qa_pipeline(question)
+        except Exception as e:
+            err_str = str(e).lower()
+            if "429" in err_str or "resource_exhausted" in err_str or "rate" in err_str:
+                wait_time = initial_delay * attempt
+                logger.warning(f"Rate limit hit (429). Retrying in {wait_time}s (Attempt {attempt}/{max_retries})...")
+                time.sleep(wait_time)
+            else:
+                raise e
+    raise RuntimeError(f"Exceeded maximum retries ({max_retries}) due to rate limits.")
+
 def evaluate_test_cases():
-    """Runs all 16 in-corpus and 3 out-of-corpus test cases against the LangGraph engine."""
+    """Runs all in-corpus and out-of-corpus test cases against the LangGraph engine."""
     if not TEST_CASES_PATH.exists():
         logger.error(f"Test cases file not found at {TEST_CASES_PATH}")
         return
@@ -38,12 +53,12 @@ def evaluate_test_cases():
         q_id = item.get("id", f"Q{idx}")
         question = item["question"]
         expected_files = item.get("expected_source_files", [])
-        is_in_corpus = item.get("in_corpus", True)
+        is_in_corpus = (item.get("type") == "in_corpus")
 
         print(f"\n[{idx}/{len(test_cases)}] Testing Q_ID={q_id}: '{question}'...")
 
         try:
-            res = run_qa_pipeline(question)
+            res = run_pipeline_with_retry(question)
             answer = res.get("answer", "")
             citations = res.get("citations", [])
             cited_files = [c["source_file"] for c in citations]
@@ -92,8 +107,8 @@ def evaluate_test_cases():
                 "error": str(e)
             })
 
-        # Sleep 3 seconds between requests to avoid Gemini free-tier rate limits (20 req/min)
-        time.sleep(3)
+        # Paced delay between queries to respect Gemini API free-tier throughput
+        time.sleep(1.5)
 
     # Summary table
     table_data = [
