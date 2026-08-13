@@ -59,17 +59,17 @@ class QAState(TypedDict):
 
 ```mermaid
 flowchart TD
-    START([User Request / POST /ask]) --> Retrieve[retrieve_node]
-    Retrieve --> Pinecone[(Pinecone Vector DB)]
-    Pinecone -->|Top-K Chunks| Grade[grade_context_node]
+    START(["User Request: POST /ask"]) --> Retrieve["retrieve_node"]
+    Retrieve --> Pinecone[("Pinecone Vector DB")]
+    Pinecone -->|"Top-K Chunks"| Grade["grade_context_node"]
     
-    Grade --> Check{Conditional Edge: route_after_grading}
+    Grade --> Check{"Conditional Edge: route_after_grading"}
     
-    Check -->|is_relevant == True| Generate[generate_answer_node]
-    Check -->|is_relevant == False| NotFound[not_found_node]
-    Check -->|loop_count > MAX_GRAPH_LOOPS| NotFound
+    Check -->|"is_relevant == True"| Generate["generate_answer_node"]
+    Check -->|"is_relevant == False"| NotFound["not_found_node"]
+    Check -->|"loop_count > MAX_GRAPH_LOOPS"| NotFound
     
-    Generate --> END([Return JSON Response + Citations])
+    Generate --> END(["Return JSON Response + Citations"])
     NotFound --> END
 ```
 
